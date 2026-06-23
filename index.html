@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Digital Assets Store</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=Acnln4YfWpE5Fd9gTFEe3bIvTcOXVFW7VVleHpvfIaY7J9rVuUguVFnRjbToy3dHXfyzO-8SZGkr9u7D&currency=USD"></script>
+    <style>
+        body {
+            background-color: #0A192F;
+            color: #E6F1FF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .product-card {
+            background-color: #112240;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #233554;
+        }
+        h1 { color: #64FFDA; font-size: 24px; margin-bottom: 10px; }
+        p { color: #8892B0; font-size: 15px; line-height: 1.6; }
+        .price { color: #E6F1FF; font-size: 28px; font-weight: bold; margin: 25px 0; }
+        #paypal-button-container { margin-top: 20px; }
+        .success-box {
+            display: none;
+            background-color: #020c1b;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #64FFDA;
+            margin-top: 20px;
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: #64FFDA;
+            color: #0A192F;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="product-card">
+        <h1>AI-Powered Business Ad Banner Kit</h1>
+        <p>Premium Deep Blue Edition. 100+ High-Conversion templates for global marketers.</p>
+        <div class="price">$10.00 <span style="font-size: 14px; color: #8892B0;">USD</span></div>
+        
+        <div id="paypal-button-container"></div>
+
+        <div id="success-box" class="success-box">
+            <h3 style="color: #64FFDA; margin-top: 0;">?? Payment Successful!</h3>
+            <p style="color: #E6F1FF;">Thank you for your purchase. Click the button below to access your Canva template instantly.</p>
+            <a href="https://canva.link/0yc4edj7b5cuavg" target="_blank" class="download-btn">Access Canva Template</a>
+        </div>
+    </div>
+
+    <script>
+        // 페이팔 스마트 버튼 구동 스크립트
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: { value: '10.00' },
+                        description: 'AI-Powered Business Ad Banner Kit'
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    // 결제 성공 시 버튼을 숨기고 캔바 다운로드 링크를 화면에 즉시 띄움 (무인 자동 교부)
+                    document.getElementById('paypal-button-container').style.display = 'none';
+                    document.getElementById('success-box').style.display = 'block';
+                });
+            },
+            onError: function(err) {
+                alert('결제 과정 중 오류가 발생했습니다. 다시 시도해 주세요.');
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+</html>
